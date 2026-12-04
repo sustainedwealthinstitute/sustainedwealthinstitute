@@ -212,10 +212,9 @@ footer p{margin:0}
       <p>Leave your details for the study summary and updates, or to discuss supporting the work. Founding supporters are invited to join our advisory council.</p>
       <p>Or write to us directly: <a href="mailto:reach@sustainedwealthinstitute.org">reach@sustainedwealthinstitute.org</a></p>
     </div>
-    <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
-      <input type="hidden" name="form-name" value="contact">
+    <form id="f" action="https://formspree.io/f/xqpbzlln" method="POST" novalidate>
       <input type="hidden" name="interests" id="f-interests">
-      <p hidden><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <p hidden><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
       <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
       <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       <div><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
@@ -271,10 +270,12 @@ footer p{margin:0}
     const phone = form.phone.value.trim();
     const body = `Name: ${name}\nEmail: ${email}\n${phone ? `Phone: ${phone}\n` : ""}Interested in: ${wants}\n\n${form.note.value.trim()}`;
     const mailto = "mailto:reach@sustainedwealthinstitute.org?subject=" + encodeURIComponent("Sustained Wealth Institute inquiry") + "&body=" + encodeURIComponent(body);
-    const data = new URLSearchParams();
-    for (const k of ["form-name", "name", "email", "phone", "interests", "note", "company"]) data.append(k, form.elements[k].value);
+    const data = new FormData();
+    for (const k of ["name", "email", "phone", "interests", "note", "_gotcha"]) data.append(k, form.elements[k].value);
+    data.append("_subject", "Website inquiry: " + name);
+    data.append("_replyto", email);
     const btn = form.querySelector("button"); btn.disabled = true; msg.textContent = "Sending…";
-    fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: data.toString()})
+    fetch(form.action, {method: "POST", headers: {"Accept": "application/json"}, body: data})
       .then(r => { if (!r.ok) throw new Error(r.status);
         form.reset(); msg.textContent = "Thank you. We'll be in touch soon."; })
       .catch(() => { msg.textContent = "Opening your email app instead. If nothing opens, write to reach@sustainedwealthinstitute.org.";
