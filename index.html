@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sustained Wealth Institute</title>
+<meta name="description" content="Sustained Wealth Institute researches how nations can keep their pension and health promises without raising taxes, by building wealth that lasts for generations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2032%22%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%2246%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%230f3d2e%22%20stroke%3D%22%235f8f79%22%20stroke-width%3D%221.2%22/%3E%3Crect%20x%3D%223.5%22%20y%3D%225.5%22%20width%3D%2241%22%20height%3D%2221%22%20rx%3D%221.8%22%20fill%3D%22none%22%20stroke%3D%22%239fc3b1%22%20stroke-width%3D%22.8%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2217.6%22%20r%3D%222%22%20fill%3D%22%239fc3b1%22/%3E%3Cpath%20d%3D%22M10.8%2026.5a3.2%203.2%200%200%201%206.4%200z%22%20fill%3D%22%239fc3b1%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2215.4%22%20r%3D%222.5%22%20fill%3D%22%23cfe3d8%22/%3E%3Cpath%20d%3D%22M19%2026.5a4%204%200%200%201%208%200z%22%20fill%3D%22%23cfe3d8%22/%3E%3Ccircle%20cx%3D%2233.5%22%20cy%3D%2212.9%22%20r%3D%223%22%20fill%3D%22%23e8b931%22/%3E%3Cpath%20d%3D%22M28.7%2026.5a4.8%204.8%200%200%201%209.6%200z%22%20fill%3D%22%23e8b931%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a calm, credible institute website, written for donors, officials and finance ministries
+   IDEA   an endowment's annual report: the long view, one decisive comparison, plain sober figures
+   PICTURE the century cost of three paths drawn to true scale, the funded path a sliver beside the tax fix
+   COLOUR deep evergreen ground for the first screen and footer, white body, pale sage panels, warm gold for the funded path
+   TYPE   Inter Tight 700 for headings and figures, Inter for text
+   LAYOUT laptop: nav, then title and lead left with the comparison right as one band; phone: title, comparison, text, stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1511);--ink:light-dark(#11201a,#e6efe9);--soft:light-dark(#4a5b53,#a9bbb2);
+--deep:light-dark(#0f3d2e,#0a2a20);--deepink:#f2f7f4;--deepsoft:#b9d3c6;
+--sage:light-dark(#eaf3ee,#13241d);--rule:light-dark(#d6e2db,#24382f);
+--gold:#e8b931;--bar:light-dark(#9fc3b1,#5f8f79);--barink:#0f3d2e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:18px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.deep{background:var(--deep);color:var(--deepink)}
+.deep a{color:var(--deepink)}
+nav{background:var(--deep);color:var(--deepink);padding:14px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.mark{display:flex;align-items:center;gap:10px;font:700 18px "Inter Tight",Inter,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.mark svg{flex:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--deepsoft);padding:8px 0;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{color:var(--deepink);text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--deepsoft);margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--gold);cursor:pointer}
+.btn.solid{background:var(--gold);color:#1b1503}
+.btn.line{color:var(--deepink);border-color:rgba(255,255,255,.45)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chart{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:clamp(18px,2.4vw,28px)}
+.chart h3{font-size:clamp(19px,1.8vw,22px);color:var(--deepink)}
+.chart .sub{color:var(--deepsoft);font-size:15px;margin-bottom:20px}
+.row{margin-bottom:18px}
+.row .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px;color:var(--deepsoft)}
+.row .lab b{color:var(--deepink);font-weight:600;white-space:nowrap}
+.track{height:26px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:6px;width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.row.win .fill{background:var(--gold)}
+.row.win .lab b{color:var(--gold);font-size:17px}
+.note{font-size:13.5px;color:var(--deepsoft);margin:6px 0 0;max-width:none}
+.zero{margin:16px 0 0;max-width:none;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(232,185,49,.6);font-size:15px;line-height:1.5;color:var(--deepink)}
+.zero b{color:var(--gold)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px}
+.fig-box{background:var(--sage);border-radius:14px;padding:18px 20px}
+.fig-n{font-size:clamp(30px,3.4vw,40px);color:var(--deep)}
+:root[data-theme=dark] .fig-n{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fig-n{color:var(--gold)}}
+.fig-box p{font-size:15px;color:var(--soft);margin:6px 0 0}
+.fig-box p.fig-h{font-weight:600;color:var(--ink);font-size:15.5px;margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;margin-top:8px}
+.step{border-top:3px solid var(--deep);padding-top:16px}
+:root[data-theme=dark] .step{border-top-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .step{border-top-color:var(--gold)}}
+.step p{font-size:16px;color:var(--soft)}
+.sage{background:var(--sage)}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.card .when{display:inline-block;font-size:13.5px;font-weight:600;color:var(--deep);background:var(--sage);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+:root[data-theme=dark] .card .when{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .when{color:var(--gold)}}
+.card p{font-size:16px;color:var(--soft);margin:0}
+ul.plain{margin:0;padding:0;list-style:none}
+ul.plain li{padding:12px 0;border-bottom:1px solid var(--rule)}
+ul.plain li b{display:block}
+ul.plain li span{color:var(--soft);font-size:16px}
+form{display:grid;gap:14px}
+label{font-size:15px;font-weight:600;display:block;margin-bottom:6px}
+input,textarea,select{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.check{display:flex;flex-wrap:wrap;gap:8px 20px}
+.check label{display:flex;align-items:center;gap:8px;font-weight:500;margin:0;min-height:44px}
+.check input{width:20px;height:20px}
+button.btn{background:var(--deep);color:#fff;border-color:var(--deep);justify-self:start}
+.msg{font-size:15px;color:var(--soft);min-height:1.5em;margin:0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;font-size:15px;color:var(--deepsoft)}
+footer p{margin:0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.prog{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}nav ul{font-size:14px;gap:2px 14px}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Sustained Wealth Institute, home">
+      <svg width="42" height="28" viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="3" width="46" height="26" rx="3" fill="#0f3d2e" stroke="#5f8f79" stroke-width="1.2"/><rect x="3.5" y="5.5" width="41" height="21" rx="1.8" fill="none" stroke="#9fc3b1" stroke-width=".8"/><circle cx="14" cy="17.6" r="2" fill="#9fc3b1"/><path d="M10.8 26.5a3.2 3.2 0 0 1 6.4 0z" fill="#9fc3b1"/><circle cx="23" cy="15.4" r="2.5" fill="#cfe3d8"/><path d="M19 26.5a4 4 0 0 1 8 0z" fill="#cfe3d8"/><circle cx="33.5" cy="12.9" r="3" fill="#e8b931"/><path d="M28.7 26.5a4.8 4.8 0 0 1 9.6 0z" fill="#e8b931"/></svg>
+      Sustained Wealth Institute
+    </a>
+    <ul>
+      <li><a href="#problem">The problem</a></li>
+      <li><a href="#idea">The idea</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="band deep" id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>The calculus of keeping promises without raising taxes, for generations.</h1>
+      <p class="lead">We research how nations can turn pension and health promises into wealth their citizens own, so benefits are paid in full and future generations are not taxed more to pay them.</p>
+      <div class="cta">
+        <a class="btn solid" href="#contact">Get the research</a>
+        <a class="btn line" href="#idea">How it works</a>
+      </div>
+    </div>
+    <figure class="chart" aria-labelledby="chart-t" style="margin:0">
+      <h3 id="chart-t">Funding Social Security's transition costs a tenth of a tax increase</h3>
+      <p class="sub">Cost to US taxpayers over 100 years, present value, from our model</p>
+      <div id="bars"></div>
+      <p class="note">The funded path assumes allied governments buy $1.2 trillion of transition bonds in the first year, growing with payroll, at 2 points below Treasury yields: less than the $1.7 trillion that would pay every benefit already due that year. Model estimates for discussion, not official projections.</p>
+      <p class="zero"><b>At a deeper discount, close to free.</b> At 3 points below Treasuries, the program typically repays the Treasury in full by 2080, for a net cost to taxpayers of about $0.1 trillion. At 4 points, the net cost is zero.</p>
+    </figure>
+  </div>
+</header>
+
+<section class="band" id="problem">
+  <div class="wrap two">
+    <div>
+      <h2>Pay-as-you-go promises are running out</h2>
+      <p>Social Security, like most national pensions, pays today's retirees from today's workers. As populations age, each worker supports more retirees. Under the 2026 Trustees Report, Social Security's retirement trust fund runs dry in late 2032. After that, the law allows only about 78% of scheduled benefits to be paid, an automatic cut of more than a fifth for every retiree. Medicare and Medicaid face similar arithmetic.</p>
+      <p>The usual answers are higher taxes or smaller benefits. Every developed nation is being pushed toward the same choice, at a time of high public debt and falling credit ratings. The United States, the United Kingdom, France and Japan have all lost their top AAA ratings, and in 2025 alone Moody's cut the United States to Aa1 while S&amp;P and Fitch cut France to A+.</p>
+    </div>
+    <div class="figs">
+      <div class="fig-box"><div class="fig-n">$66T</div><p>Social Security benefits already earned, which any reform must honour</p></div>
+      <div class="fig-box"><div class="fig-n">$38T</div><p>What closing the gap with a payroll tax increase would cost over a century</p></div>
+      <div class="fig-box"><div class="fig-n">2x</div><p class="fig-h">Guarantee coverage ratio</p><p>Workers' accounts reach about twice their guaranteed benefit once the transition is complete</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sage" id="idea">
+  <div class="wrap">
+    <h2>A funded path: accounts workers own, benefits the state guarantees</h2>
+    <p>Our first study, the Social Security Guarantee Accounts Act, is a draft bill with a full financial model behind it.</p>
+    <div class="steps">
+      <div class="step"><h3>Workers own accounts</h3><p>Payroll taxes go into personal accounts invested in broad index markets.</p></div>
+      <div class="step"><h3>A guaranteed floor</h3><p>A reserve funded by market gains above a cap ensures no one retires below today's promised benefit.</p></div>
+      <div class="step"><h3>Earned benefits paid in full</h3><p>Long-term bonds pay benefits already earned while workers' taxes build their own accounts.</p></div>
+      <div class="step"><h3>Allies as partners</h3><p>Allied governments buy the bonds at a discount, for reciprocal investment, sanctions protection and tax certainty.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <h2>Research program</h2>
+    <div class="prog">
+      <div class="card"><span class="when">Now</span><h3>Social Security</h3><p>A complete draft bill and a century-long model tested against crises, sovereign default, weak demand and the Trustees' own assumptions.</p></div>
+      <div class="card"><span class="when">Next</span><h3>Medicare and Medicaid</h3><p>Applying the same discipline to health promises: what a funded, guaranteed design would cost, and who would bear it.</p></div>
+      <div class="card"><span class="when">Ongoing</span><h3>Sovereign wealth partnerships</h3><p>Working with finance ministries and sovereign and public pension funds on reciprocal arrangements that strengthen every partner.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sage" id="principles">
+  <div class="wrap two">
+    <div>
+      <h2>How we work</h2>
+      <p>We are a nonpartisan research organization. Our job is to get the numbers right and publish them, even when they might be a shock.</p>
+    </div>
+    <ul class="plain">
+      <li><b>Earned benefits are honoured in full.</b><span>No design we study cuts a promise already made.</span></li>
+      <li><b>Workers own their accounts.</b><span>Wealth built for citizens belongs to citizens.</span></li>
+      <li><b>The state is a patient, diversified investor.</b><span>Broad index exposure only, never a hand in running companies.</span></li>
+      <li><b>Every claim rests on a published model.</b><span>Conservative assumptions, stress tests and independent review.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>Get the research, or talk with us</h2>
+      <p>Leave your details for the study summary and updates, or to discuss supporting the work. Founding supporters are invited to join our advisory council.</p>
+      <p>Or write to us directly: <a href="mailto:reach@sustainedwealthinstitute.org">reach@sustainedwealthinstitute.org</a></p>
+    </div>
+    <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+      <input type="hidden" name="form-name" value="contact">
+      <input type="hidden" name="interests" id="f-interests">
+      <p hidden><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+      <div><label id="f-int-l">I'm interested in (choose at least one)</label><div class="check" role="group" aria-labelledby="f-int-l">
+        <label><input type="checkbox" id="f-research" name="interest" value="research"> The research</label>
+        <label><input type="checkbox" id="f-support" name="interest" value="support"> Supporting the work</label>
+        <label><input type="checkbox" id="f-partner" name="interest" value="partner"> Government or fund partnership</label>
+      </div></div>
+      <div><label for="f-note">Message (optional)</label><textarea id="f-note" name="note"></textarea></div>
+      <button class="btn" type="submit">Send</button>
+      <p class="msg" id="f-msg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band deep">
+  <div class="wrap">
+    <div>
+      <p style="font:700 18px 'Inter Tight',Inter,sans-serif;color:#f2f7f4">Sustained Wealth Institute</p>
+      <p>Research and policy for wealth that lasts for generations.</p>
+    </div>
+    <div>
+      <p>An Iowa nonprofit corporation</p>
+      <p><a href="mailto:reach@sustainedwealthinstitute.org">reach@sustainedwealthinstitute.org</a></p>
+      <p>&copy; 2026 Sustained Wealth Institute, Inc. &middot; <a href="terms.html">Terms, privacy and licenses</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const rows = [
+    {label: "Raise payroll taxes to close the gap", v: 38.1},
+    {label: "Guaranteed accounts, allied bonds at a discount", v: 3.7, win: true}
+  ];
+  const max = Math.max(...rows.map(r => r.v));
+  const bars = document.getElementById("bars");
+  bars.innerHTML = rows.map(r =>
+    `<div class="row${r.win ? " win" : ""}"><div class="lab"><span>${r.label}</span><b>$${r.v.toFixed(1)} trillion</b></div>` +
+    `<div class="track"><div class="fill" data-w="${(r.v / max * 100).toFixed(1)}"></div></div></div>`).join("");
+  const grow = () => { for (const f of bars.querySelectorAll(".fill")) f.style.width = f.dataset.w + "%"; };
+  requestAnimationFrame(() => requestAnimationFrame(grow));
+
+  const form = document.getElementById("f"), msg = document.getElementById("f-msg");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = form.name.value.trim(), email = form.email.value.trim();
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Please add your name and a valid email."; return; }
+    const picked = [...form.querySelectorAll("input[name=interest]:checked")];
+    if (!picked.length) { msg.textContent = "Please choose at least one interest."; form.querySelector("input[name=interest]").focus(); return; }
+    const wants = picked.map(i => i.parentElement.textContent.trim()).join(", ");
+    form.interests.value = wants;
+    const phone = form.phone.value.trim();
+    const body = `Name: ${name}\nEmail: ${email}\n${phone ? `Phone: ${phone}\n` : ""}Interested in: ${wants}\n\n${form.note.value.trim()}`;
+    const mailto = "mailto:reach@sustainedwealthinstitute.org?subject=" + encodeURIComponent("Sustained Wealth Institute inquiry") + "&body=" + encodeURIComponent(body);
+    const data = new URLSearchParams();
+    for (const k of ["form-name", "name", "email", "phone", "interests", "note", "company"]) data.append(k, form.elements[k].value);
+    const btn = form.querySelector("button"); btn.disabled = true; msg.textContent = "Sending…";
+    fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: data.toString()})
+      .then(r => { if (!r.ok) throw new Error(r.status);
+        form.reset(); msg.textContent = "Thank you. We'll be in touch soon."; })
+      .catch(() => { msg.textContent = "Opening your email app instead. If nothing opens, write to reach@sustainedwealthinstitute.org.";
+        location.href = mailto; })
+      .finally(() => { btn.disabled = false; });
+  });
+}
+</script>
+</body>
+</html>
